@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { signout } from "@/app/auth/actions";
+import { DashboardNav } from "@/components/dashboard-nav";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Dashboard — Invoice Tracker",
 };
+
+function formatCount(count: number | null): string {
+  return String(count ?? 0).padStart(2, "0");
+}
 
 async function DashboardContent() {
   await connection();
@@ -21,86 +26,73 @@ async function DashboardContent() {
     redirect("/login");
   }
 
+  const [{ count: clientsCount }, { count: invoicesCount }] = await Promise.all([
+    supabase.from("clients").select("*", { count: "exact", head: true }),
+    supabase.from("invoices").select("*", { count: "exact", head: true }),
+  ]);
+
   return (
-    <div className="flex flex-1 flex-col bg-background text-ink">
-      <header className="border-b border-border bg-background">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 sm:px-10">
-          <span className="text-sm font-semibold tracking-[-0.02em] text-ink">
-            Invoice Tracker
-          </span>
+    <div className="flex flex-1 flex-col bg-white text-[#0A0A0A]">
+      <DashboardNav email={user.email ?? ""} />
 
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-mono text-xs tabular-nums text-muted">
-              {user.email}
-            </span>
-            <form action={signout}>
-              <button
-                type="submit"
-                className="cursor-pointer rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-85"
-              >
-                Sign out
-              </button>
-            </form>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-6 py-16 sm:px-10 sm:py-24">
-        <div className="space-y-4 border-b border-border pb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+      <main className="animate-fade-in mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-6 py-14 sm:px-10 sm:py-18">
+        <div className="space-y-3 border-b border-neutral-200/80 pb-10">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-neutral-500">
             Overview
           </p>
-          <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#0A0A0A] sm:text-6xl">
             Workspace Ledger
           </h1>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <section
-            aria-labelledby="clients-heading"
-            className="flex flex-col justify-between border border-border bg-surface p-8 sm:p-10"
+        <div className="grid gap-6 md:grid-cols-2">
+          <Link
+            href="/dashboard/clients"
+            className="group flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-[#FAFAFA] p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:border-neutral-300 hover:bg-white active:scale-[0.99] sm:p-9"
           >
             <div>
-              <div className="mb-8 flex items-baseline justify-between border-b border-border pb-5">
-                <h2
-                  id="clients-heading"
-                  className="text-2xl font-medium tracking-[-0.03em] text-ink sm:text-3xl"
-                >
+              <div className="mb-7 flex items-center justify-between border-b border-neutral-200/80 pb-5">
+                <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
                   Clients
                 </h2>
-                <span className="font-mono text-sm tabular-nums text-muted">
-                  00
+                <span className="rounded-full bg-neutral-100 px-3 py-1 font-mono text-xs font-medium tabular-nums text-neutral-700">
+                  {formatCount(clientsCount)}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-muted">
-                No clients yet. Client records store billing contacts and each
-                client&apos;s default invoice currency.
+              <p className="text-sm leading-relaxed text-neutral-500">
+                {clientsCount
+                  ? "Manage billing contacts and each client's default invoice currency."
+                  : "No clients yet. Client records store billing contacts and each client's default invoice currency."}
               </p>
             </div>
-          </section>
+            <span className="mt-8 inline-block font-mono text-xs uppercase tracking-[0.08em] text-[#0A0A0A] transition-opacity group-hover:opacity-70">
+              Manage clients →
+            </span>
+          </Link>
 
-          <section
-            aria-labelledby="invoices-heading"
-            className="flex flex-col justify-between border border-border bg-surface p-8 sm:p-10"
+          <Link
+            href="/dashboard/invoices"
+            className="group flex flex-col justify-between rounded-2xl border border-neutral-200/80 bg-[#FAFAFA] p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150 hover:border-neutral-300 hover:bg-white active:scale-[0.99] sm:p-9"
           >
             <div>
-              <div className="mb-8 flex items-baseline justify-between border-b border-border pb-5">
-                <h2
-                  id="invoices-heading"
-                  className="text-2xl font-medium tracking-[-0.03em] text-ink sm:text-3xl"
-                >
+              <div className="mb-7 flex items-center justify-between border-b border-neutral-200/80 pb-5">
+                <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
                   Invoices
                 </h2>
-                <span className="font-mono text-sm tabular-nums text-muted">
-                  00
+                <span className="rounded-full bg-neutral-100 px-3 py-1 font-mono text-xs font-medium tabular-nums text-neutral-700">
+                  {formatCount(invoicesCount)}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-muted">
-                No invoices yet. Invoices lock an immutable FX rate at creation
-                and store totals in integer minor units.
+              <p className="text-sm leading-relaxed text-neutral-500">
+                {invoicesCount
+                  ? "Track sent, paid, and overdue invoices with locked FX snapshots."
+                  : "No invoices yet. Invoices lock an immutable FX rate at creation and store totals in integer minor units."}
               </p>
             </div>
-          </section>
+            <span className="mt-8 inline-block font-mono text-xs uppercase tracking-[0.08em] text-[#0A0A0A] transition-opacity group-hover:opacity-70">
+              View invoices →
+            </span>
+          </Link>
         </div>
       </main>
     </div>
@@ -109,25 +101,25 @@ async function DashboardContent() {
 
 function DashboardSkeleton() {
   return (
-    <div className="flex flex-1 flex-col bg-background text-ink">
-      <header className="border-b border-border bg-background">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
-          <span className="text-sm font-semibold tracking-[-0.02em] text-ink">
+    <div className="flex flex-1 flex-col bg-white text-[#0A0A0A]">
+      <header className="border-b border-neutral-200/80 bg-white">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
+          <span className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">
             Invoice Tracker
           </span>
-          <div className="h-8 w-24 rounded-full bg-surface" />
+          <div className="h-7 w-20 rounded-full bg-neutral-100" />
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-16 px-6 py-16 sm:px-10 sm:py-24">
-        <div className="space-y-4 border-b border-border pb-12">
-          <div className="h-3 w-20 bg-surface" />
-          <div className="h-12 w-72 bg-surface sm:h-14 sm:w-96" />
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-12 px-6 py-14 sm:px-10 sm:py-18">
+        <div className="space-y-4 border-b border-neutral-200/80 pb-10">
+          <div className="h-3 w-20 rounded bg-neutral-100" />
+          <div className="h-12 w-72 rounded-lg bg-neutral-100 sm:h-14 sm:w-96" />
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="h-48 border border-border bg-surface" />
-          <div className="h-48 border border-border bg-surface" />
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="h-52 rounded-2xl border border-neutral-200/80 bg-[#FAFAFA]" />
+          <div className="h-52 rounded-2xl border border-neutral-200/80 bg-[#FAFAFA]" />
         </div>
       </main>
     </div>
