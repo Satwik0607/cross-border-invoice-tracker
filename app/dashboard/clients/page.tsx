@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AddClientForm } from "@/components/add-client-form";
 import { ClientsTable } from "@/components/clients-table";
 import { DashboardNav } from "@/components/dashboard-nav";
+import { FadeIn } from "@/components/motion-section";
 import { createClient } from "@/lib/supabase/server";
 import type { ClientRecord } from "@/lib/validations/client";
 
@@ -32,11 +33,11 @@ async function ClientsContent() {
   const clients: ClientRecord[] = (data ?? []) as ClientRecord[];
 
   return (
-    <div className="flex flex-1 flex-col bg-white text-[#0A0A0A]">
+    <div className="flex flex-1 flex-col bg-[#FAFAFA] text-[#0A0A0A]">
       <DashboardNav email={user.email ?? ""} />
 
-      <main className="animate-fade-in mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 py-14 sm:px-10 sm:py-18">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-neutral-200/80 pb-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 py-14 sm:px-10 sm:py-18">
+        <FadeIn className="flex flex-wrap items-end justify-between gap-6 border-b border-neutral-200/80 pb-8">
           <div className="space-y-2.5">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-neutral-500">
               Directory
@@ -45,10 +46,10 @@ async function ClientsContent() {
               Clients
             </h1>
           </div>
-          <span className="rounded-full bg-neutral-100 px-3 py-1 font-mono text-xs font-medium tabular-nums text-neutral-600">
+          <span className="rounded-full border border-neutral-200/80 bg-white px-3 py-1 font-mono text-xs font-medium tabular-nums text-neutral-600">
             {String(clients.length).padStart(2, "0")} total
           </span>
-        </div>
+        </FadeIn>
 
         {error ? (
           <p
@@ -59,10 +60,10 @@ async function ClientsContent() {
           </p>
         ) : null}
 
-        <div className="grid items-start gap-8 lg:grid-cols-[360px_1fr]">
+        <FadeIn delay={0.04} className="grid items-start gap-8 lg:grid-cols-[360px_1fr]">
           <AddClientForm />
           <ClientsTable clients={clients} />
-        </div>
+        </FadeIn>
       </main>
     </div>
   );
@@ -70,7 +71,7 @@ async function ClientsContent() {
 
 function ClientsSkeleton() {
   return (
-    <div className="flex flex-1 flex-col bg-white text-[#0A0A0A]">
+    <div className="flex flex-1 flex-col bg-[#FAFAFA] text-[#0A0A0A]">
       <header className="border-b border-neutral-200/80 bg-white">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
           <span className="text-sm font-semibold tracking-[-0.02em] text-[#0A0A0A]">
@@ -82,13 +83,13 @@ function ClientsSkeleton() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 py-14 sm:px-10 sm:py-18">
         <div className="space-y-3 border-b border-neutral-200/80 pb-8">
-          <div className="h-3 w-20 rounded bg-neutral-100" />
-          <div className="h-12 w-48 rounded-lg bg-neutral-100" />
+          <div className="h-3 w-20 rounded bg-neutral-200/60" />
+          <div className="h-12 w-48 rounded-lg bg-neutral-200/60" />
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[360px_1fr]">
-          <div className="h-96 rounded-2xl border border-neutral-200/80 bg-[#FAFAFA]" />
-          <div className="h-64 rounded-2xl border border-neutral-200/80 bg-[#FAFAFA]" />
+          <div className="h-96 rounded-2xl border border-neutral-200/80 bg-white" />
+          <div className="h-64 rounded-2xl border border-neutral-200/80 bg-white" />
         </div>
       </main>
     </div>

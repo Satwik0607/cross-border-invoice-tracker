@@ -25,12 +25,12 @@ export function AddClientForm() {
   const fieldErrors = state.fieldErrors;
 
   const inputClassName =
-    "w-full rounded-xl border border-neutral-200/80 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-neutral-400 outline-none transition-all focus:border-neutral-900 focus:ring-4 focus:ring-neutral-900/5";
+    "w-full rounded-xl border border-neutral-200/80 bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-neutral-400 outline-none transition-all focus:border-neutral-900 focus:bg-white focus:ring-4 focus:ring-neutral-900/5";
 
   return (
     <section
       aria-labelledby="add-client-heading"
-      className="rounded-2xl border border-neutral-200/80 bg-[#FAFAFA] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-7"
+      className="rounded-2xl border border-neutral-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:p-7"
     >
       <div className="mb-6 border-b border-neutral-200/80 pb-4">
         <h2

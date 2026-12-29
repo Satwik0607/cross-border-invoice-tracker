@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signout } from "@/app/auth/actions";
@@ -18,7 +19,7 @@ export function DashboardNav({ email }: DashboardNavProps) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-10 border-b border-neutral-200/80 bg-white/95 backdrop-blur-sm">
+    <header className="border-b border-neutral-200/80 bg-white">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3.5 sm:px-10">
         <div className="flex flex-wrap items-center gap-6">
           <Link
@@ -42,11 +43,18 @@ export function DashboardNav({ email }: DashboardNavProps) {
                   aria-current={isActive ? "page" : undefined}
                   className={
                     isActive
-                      ? "rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium text-[#0A0A0A] transition-colors"
-                      : "rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#0A0A0A]"
+                      ? "relative rounded-lg px-3 py-1.5 text-sm font-medium text-[#0A0A0A]"
+                      : "relative rounded-lg px-3 py-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-[#0A0A0A]"
                   }
                 >
-                  {item.label}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="dashboard-nav-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-neutral-100"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
                 </Link>
               );
             })}

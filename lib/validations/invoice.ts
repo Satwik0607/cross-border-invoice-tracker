@@ -1,6 +1,14 @@
 import { z } from "zod";
 import { SUPPORTED_CURRENCIES } from "./client";
 
+export const INVOICE_STATUSES = ["draft", "sent", "paid", "overdue"] as const;
+
+export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
+
+export const invoiceStatusSchema = z.enum(INVOICE_STATUSES, {
+  error: "Select a valid invoice status.",
+});
+
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function isValidIsoDate(value: string): boolean {
