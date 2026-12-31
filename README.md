@@ -1,6 +1,6 @@
 # Cross-Border Invoice Tracker
 
-**Live Demo:** <YOUR_VERCEL_URL>
+**Live Demo:** https://cross-border-invoice.ovelab.in
 
 ## Overview
 
