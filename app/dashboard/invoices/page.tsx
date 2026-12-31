@@ -52,7 +52,7 @@ async function InvoicesContent({ searchParams }: InvoicesPageProps) {
   let query = supabase
     .from("invoices")
     .select(
-      "id, invoice_number, status, due_date, invoice_currency, home_currency, total_minor, home_total_minor, clients(name, company)",
+      "id, invoice_number, status, due_date, invoice_currency, home_currency, total_minor, home_total_minor, public_token, clients(name, company)",
     )
     .order("created_at", { ascending: false });
 

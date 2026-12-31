@@ -5,6 +5,7 @@ import {
   deleteInvoiceAction,
   updateInvoiceStatusAction,
 } from "@/app/dashboard/invoices/actions";
+import { CopyLinkButton } from "@/components/copy-link-button";
 import { formatMoney } from "@/lib/money";
 import {
   INVOICE_STATUSES,
@@ -20,6 +21,7 @@ export interface InvoiceListItem {
   home_currency: string;
   total_minor: number;
   home_total_minor: number;
+  public_token: string;
   clients:
     | { name: string; company: string | null }
     | { name: string; company: string | null }[]
@@ -231,15 +233,26 @@ export function InvoicesTable({ invoices, activeFilter }: InvoicesTableProps) {
                         </div>
                       ) : null}
                     </td>
-                    <td className="px-6 py-4 text-right sm:px-7">
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(invoice.id)}
-                        disabled={isPending}
-                        className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-500 transition-all duration-150 hover:bg-red-50 hover:text-red-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {isRowBusy ? "Deleting…" : "Delete"}
-                      </button>
+                    <td className="whitespace-nowrap px-6 py-4 text-right sm:px-7">
+                      <div className="inline-flex items-center justify-end gap-1">
+                        <CopyLinkButton token={invoice.public_token} />
+                        <a
+                          href={`/i/${invoice.public_token}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-600 transition-all duration-150 hover:bg-neutral-100 hover:text-[#0A0A0A] active:scale-[0.98]"
+                        >
+                          View
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(invoice.id)}
+                          disabled={isPending}
+                          className="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-500 transition-all duration-150 hover:bg-red-50 hover:text-red-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {isRowBusy ? "Deleting…" : "Delete"}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
